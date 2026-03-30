@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-03-30T19:12:15.251491+00:00",
+  "data_dir": "/Users/omed/Desktop/propulse-analytics-portfolio/data/silver",
+  "global_score_pct": 100.0,
+  "checks_passed": 12,
+  "checks_total": 12,
+  "results": [
+    {
+      "check": "Completeness · subscribers.subscriber_id",
+      "status": "PASS",
+      "rows_affected": 0,
+      "explanation": "0.00% de nulls (0/10000) — en dessous du seuil critique de 1 %."
+    },
+    {
+      "check": "Completeness · subscribers.partner_id",
+      "status": "PASS",
+      "rows_affected": 0,
+      "explanation": "0.00% de nulls (0/10000) — en dessous du seuil critique de 1 %."
+    },
+    {
+      "check": "Completeness · subscribers.acquisition_date",
+      "status": "PASS",
+      "rows_affected": 0,
+      "explanation": "0.00% de nulls (0/10000) — en dessous du seuil critique de 1 %."
+    },
+    {
+      "check": "Completeness · subscribers.monthly_amount",
+      "status": "PASS",
+      "rows_affected": 0,
+      "explanation": "0.00% de nulls (0/10000) — en dessous du seuil critique de 1 %."
+    },
+    {
+      "check": "Duplicates · subscribers.subscriber_id",
+      "status": "PASS",
+      "rows_affected": 0,
+      "explanation": "0 subscriber_id(s) apparaissent plus d'une fois — aucun doublon détecté."
+    },
+    {
+      "check": "Duplicates · transactions.transaction_id",
+      "status": "PASS",
+      "rows_affected": 0,
+      "explanation": "0 transaction_id(s) en doublon — PK transactions propre."
+    },
+    {
+      "check": "Referential Integrity · email_events → subscribers",
+      "status": "PASS",
+      "rows_affected": 0,
+      "explanation": "0 subscriber_id(s) dans email_events sans profil correspondant — intégrité référentielle OK."
+    },
+    {
+      "check": "Referential Integrity · transactions → subscribers",
+      "status": "PASS",
+      "rows_affected": 0,
+      "explanation": "0 subscriber_id(s) dans transactions sans profil correspondant — intégrité référentielle OK."
+    },
+    {
+      "check": "Business Rule · monthly_amount > 0 pour convertis",
+      "status": "PASS",
+      "rows_affected": 0,
+      "explanation": "0 converti(s) avec montant nul ou négatif — règle respectée."
+    },
+    {
+      "check": "Business Rule · churn_date > conversion_date",
+      "status": "PASS",
+      "rows_affected": 0,
+      "explanation": "0 enregistrement(s) où churn_date ≤ conversion_date — cohérence temporelle OK."
+    },
+    {
+      "check": "Business Rule · engagement_score ∈ [0, 2]",
+      "status": "PASS",
+      "rows_affected": 0,
+      "explanation": "0 événement(s) avec score hors plage — plage de scores valide."
+    },
+    {
+      "check": "Anomaly Detection · volume transactions mensuel",
+      "status": "PASS",
+      "rows_affected": 0,
+      "explanation": "Moyenne mensuelle : 1222 tx, σ = 572. Aucun mois hors de ±2σ — volume transactionnel stable."
+    }
+  ],
+  "anomaly_detail": []
+}
